@@ -1,0 +1,119 @@
+<idea-plugin>
+    <id>ai.openknot.openclaw</id>
+    <name>OpenClaw</name>
+    <vendor email="support@openknot.ai" url="https://openknot.ai">OpenKnots</vendor>
+
+    <description><![CDATA[
+    <p>OpenClaw integration for JetBrains IDEs.</p>
+    
+    <p>Features:</p>
+    <ul>
+        <li>Status bar widget showing gateway connection status</li>
+        <li>Quick actions to start/stop/restart the gateway</li>
+        <li>Access to OpenClaw setup wizard, doctor, and dashboard</li>
+        <li>Terminal integration for TUI and logs</li>
+    </ul>
+    
+    <p>Requires <a href="https://github.com/openclaw/openclaw">OpenClaw CLI</a> installed.</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <h3>0.0.1</h3>
+    <ul>
+        <li>Initial release</li>
+        <li>Status bar widget</li>
+        <li>Gateway control actions</li>
+        <li>Terminal integration</li>
+    </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.terminal</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <statusBarWidgetFactory 
+            id="OpenClawStatusWidget"
+            implementation="ai.openknot.openclaw.OpenClawStatusWidgetFactory"
+            order="after Position"/>
+        
+        <projectService 
+            serviceImplementation="ai.openknot.openclaw.OpenClawService"/>
+        
+        <applicationConfigurable
+            parentId="tools"
+            instance="ai.openknot.openclaw.OpenClawConfigurable"
+            id="ai.openknot.openclaw.OpenClawConfigurable"
+            displayName="OpenClaw"/>
+        
+        <applicationService
+            serviceImplementation="ai.openknot.openclaw.OpenClawSettings"/>
+        
+        <notificationGroup 
+            id="OpenClaw Notifications"
+            displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="OpenClaw.ActionGroup" text="OpenClaw" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            
+            <action id="OpenClaw.Status"
+                    class="ai.openknot.openclaw.actions.StatusAction"
+                    text="Check Status"
+                    description="Check OpenClaw gateway status"
+                    icon="AllIcons.General.InspectionsOK"/>
+            
+            <action id="OpenClaw.Connect"
+                    class="ai.openknot.openclaw.actions.ConnectAction"
+                    text="Connect"
+                    description="Start OpenClaw gateway"
+                    icon="AllIcons.Actions.Execute"/>
+            
+            <action id="OpenClaw.Disconnect"
+                    class="ai.openknot.openclaw.actions.DisconnectAction"
+                    text="Disconnect"
+                    description="Stop OpenClaw gateway"
+                    icon="AllIcons.Actions.Suspend"/>
+            
+            <action id="OpenClaw.Restart"
+                    class="ai.openknot.openclaw.actions.RestartAction"
+                    text="Restart"
+                    description="Restart OpenClaw gateway"
+                    icon="AllIcons.Actions.Restart"/>
+            
+            <separator/>
+            
+            <action id="OpenClaw.Setup"
+                    class="ai.openknot.openclaw.actions.SetupAction"
+                    text="Setup Wizard"
+                    description="Run OpenClaw setup wizard"
+                    icon="AllIcons.General.Settings"/>
+            
+            <action id="OpenClaw.Doctor"
+                    class="ai.openknot.openclaw.actions.DoctorAction"
+                    text="Doctor"
+                    description="Run OpenClaw health checks"
+                    icon="AllIcons.General.InspectionsEye"/>
+            
+            <action id="OpenClaw.Dashboard"
+                    class="ai.openknot.openclaw.actions.DashboardAction"
+                    text="Dashboard"
+                    description="Open OpenClaw dashboard"
+                    icon="AllIcons.General.Web"/>
+            
+            <separator/>
+            
+            <action id="OpenClaw.TUI"
+                    class="ai.openknot.openclaw.actions.TUIAction"
+                    text="Open TUI"
+                    description="Open OpenClaw terminal UI"
+                    icon="AllIcons.Debugger.Console"/>
+            
+            <action id="OpenClaw.Logs"
+                    class="ai.openknot.openclaw.actions.LogsAction"
+                    text="View Logs"
+                    description="View OpenClaw logs"
+                    icon="AllIcons.Debugger.Db_log"/>
+        </group>
+    </actions>
+</idea-plugin>
